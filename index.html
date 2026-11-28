@@ -309,7 +309,7 @@
   </div>
 
   <script>
-    const GEMINI_API_KEY = "AQ.Ab8RN6KsGCJvzJ9yYlzjCvgWTlJ4BBRwg2Ja019ksB8oWS4Gxw";
+    const GEMINI_API_KEY = "AQ.Ab8RN6KCfO00wNeru2NStMkNHWpCl2iFQuhoZNcKmrRqKznFuQ";
     const MODEL_NAME = "gemini-2.5-flash";
     const SYSTEM_PROMPT = "أنت المساعد الذكي لمنصة (نزيل) لحجز الفنادق وإدارة الإقامة والخدمات السياحية. أجب بأسلوب راقٍ، واضح، ومختصر وباللغة العربية.";
 
@@ -339,7 +339,8 @@
       const prompt = inputEl.value.trim();
       if (!prompt) return;
 
-      if (!GEMINI_API_KEY || GEMINI_API_KEY === "AQ.Ab8RN6KsGCJvzJ9yYlzjCvgWTlJ4BBRwg2Ja019ksB8oWS4Gxw") {
+      const trimmedKey = (GEMINI_API_KEY || "").trim();
+      if (!trimmedKey || trimmedKey === "YOUR_GEMINI_API_KEY" || trimmedKey === "GEMINI_API_KEY") {
         addMessage("يرجى وضع مفتاح GEMINI_API_KEY داخل ملف HTML أولاً.", "bot");
         return;
       }
@@ -352,7 +353,7 @@
       history.push({ role: "user", parts: [{ text: prompt }] });
 
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(trimmedKey)}`;
         const res = await fetch(url, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
