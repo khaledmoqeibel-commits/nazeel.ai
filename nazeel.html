@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نزيل | المساعد الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F5F7FA;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F0F4F9;
+      --primary: #0066CC;
+      --primary-hover: #0052A3;
+      --primary-soft: #EBF3FE;
+      --text-main: #0F172A;
+      --text-secondary: #64748B;
+      --border-light: #E2E8F0;
+      --shadow-card: 0 20px 45px -15px rgba(15, 23, 42, 0.08), 0 4px 16px -4px rgba(0, 102, 204, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #E8F1FC 0%, var(--bg-page) 45%, #EEF2F6 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 760px;
+      height: 86vh;
+      background: var(--bg-surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* الهيدر العلوي */
+    .header {
+      padding: 18px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #0077ED 0%, #0052A3 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 19px;
+      box-shadow: 0 6px 14px rgba(0, 102, 204, 0.22);
+    }
+
+    .brand-info h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.2px;
+    }
+
+    .brand-info p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #059669;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #D1FAE5;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    /* منطقة الرسائل */
+    .messages {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #FAFBFD;
+    }
+
+    .messages::-webkit-scrollbar {
+      width: 6px;
+    }
+    .messages::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 10px;
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 13px 17px;
+      border-radius: 18px;
+      line-height: 1.7;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #0077ED 0%, #0066CC 100%);
+      color: #FFFFFF;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 6px 16px rgba(0, 102, 204, 0.18);
+    }
+
+    .bot {
+      align-self: flex-end;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    /* أزرار الاقتراحات السريعة */
+    .quick-chips {
+      padding: 12px 24px 6px;
+      background: var(--bg-surface);
+      border-top: 1px solid #F1F5F9;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(0, 102, 204, 0.14);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* منطقة الإدخال */
+    .input-area {
+      padding: 14px 20px 18px;
+      background: var(--bg-surface);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 4px 14px;
+      transition: all 0.2s ease;
+    }
+
+    .input-wrapper:focus-within {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 11px 4px;
+      font-size: 14.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #94A3B8;
+    }
+
+    .send-btn {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 15px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 15px rgba(0, 102, 204, 0.22);
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .chat-container {
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+      }
+      .msg { max-width: 88%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo-badge">ن</div>
+        <div class="brand-info">
+          <h1>نزيل | المساعد الذكي</h1>
+          <p>رفيقك الذكي لحجز الفنادق وخدمات الإقامة</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        متصل الآن
+      </div>
+    </header>
+
+    <main class="messages" id="messages">
+      <div class="msg bot">أهلاً بك في منصة <b>نزيل</b> 👋
+كيف يمكنني مساعدتك اليوم في اختيار الفندق الأنسب، معرفة تفاصيل الحجوزات، أو استكشاف الوجهات السياحية؟</div>
+    </main>
+
+    <div class="quick-chips" id="quickChips">
+      <button type="button" class="chip" onclick="sendQuick('اقترح لي فندقاً مناسباً لعائلة')">اقترح لي فندقاً مناسباً لعائلة</button>
+      <button type="button" class="chip" onclick="sendQuick('ما هي سياسة تسجيل الدخول والمغادرة؟')">سياسة تسجيل الدخول والمغادرة</button>
+      <button type="button" class="chip" onclick="sendQuick('أريد حجز غرفة لمدة 3 ليالٍ')">حجز غرفة لمدة 3 ليالٍ</button>
+    </div>
+
+    <form class="input-area" id="chatForm">
+      <div class="input-wrapper">
+        <input type="text" id="userInput" placeholder="اكتب استفسارك حول الفنادق أو الحجز..." autocomplete="off" required />
+      </div>
+      <button type="submit" class="send-btn" id="sendBtn">إرسال</button>
+    </form>
+  </div>
+
+  <script>
+    const GEMINI_API_KEY = "ضع_مفتاح_API_هنا";
+    const MODEL_NAME = "gemini-2.0-flash";
+    const SYSTEM_PROMPT = "أنت المساعد الذكي لمنصة (نزيل) لحجز الفنادق وإدارة الإقامة والخدمات السياحية. أجب بأسلوب راقٍ، واضح، ومختصر وباللغة العربية.";
+
+    const messagesEl = document.getElementById("messages");
+    const formEl = document.getElementById("chatForm");
+    const inputEl = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    const history = [];
+
+    function addMessage(text, sender) {
+      const div = document.createElement("div");
+      div.className = `msg ${sender}`;
+      div.textContent = text;
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
+    }
+
+    function sendQuick(text) {
+      inputEl.value = text;
+      formEl.dispatchEvent(new Event("submit"));
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const prompt = inputEl.value.trim();
+      if (!prompt) return;
+
+      if (!GEMINI_API_KEY || GEMINI_API_KEY === "AQ.Ab8RN6KCfO00wNeru2NStMkNHWpCl2iFQuhoZNcKmrRqKznFuQ") {
+        addMessage("يرجى وضع مفتاح GEMINI_API_KEY داخل ملف HTML أولاً.", "bot");
+        return;
+      }
+
+      addMessage(prompt, "user");
+      inputEl.value = "";
+      sendBtn.disabled = true;
+      const loadingMsg = addMessage("جاري الكتابة...", "bot");
+
+      history.push({ role: "user", parts: [{ text: prompt }] });
+
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+            contents: history
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error?.message || "حدث خطأ أثناء الاتصال بـ Gemini API");
+        }
+
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "لم يتم استلام رد.";
+        loadingMsg.textContent = reply;
+        history.push({ role: "model", parts: [{ text: reply }] });
+      } catch (err) {
+        loadingMsg.textContent = "تنبيه: " + err.message;
+      } finally {
+        sendBtn.disabled = false;
+        inputEl.focus();
+      }
+    });
+  </script>
+</body>
+</html>
